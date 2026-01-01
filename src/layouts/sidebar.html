@@ -1,0 +1,79 @@
+<div class="sidebar-wrapper active">
+    <div class="sidebar-header position-relative">
+        <div class="d-flex justify-content-between align-items-center">
+            
+            <!-- LOGO + TITLE -->
+            <div class="logo d-flex align-items-center gap-2">
+                <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+                    <img src="assets/static/images/logo/logo.svg" alt="Logo" style="height: 32px;">
+                    <span style="font-weight: 600; font-size: 18px; color: #435ebe;">
+                        Task 3 Dashboard
+                    </span>
+                </a>
+            </div>
+
+            <!-- THEME TOGGLE -->
+            <div class="theme-toggle d-flex gap-2 align-items-center mt-2">
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"
+                    class="iconify iconify--system-uicons" width="20" height="20"
+                    viewBox="0 0 21 21">
+                    <g fill="none" stroke="currentColor" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="10.5" cy="10.5" r="4"></circle>
+                    </g>
+                </svg>
+
+                <div class="form-check form-switch fs-6">
+                    <input class="form-check-input me-0" type="checkbox" id="toggle-dark"
+                        style="cursor: pointer">
+                </div>
+
+                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"
+                    class="iconify iconify--mdi" width="20" height="20"
+                    viewBox="0 0 24 24">
+                    <path fill="currentColor"
+                        d="M12 3a9 9 0 0 0 0 18a9 9 0 0 0 0-18Z" />
+                </svg>
+            </div>
+
+            <!-- SIDEBAR TOGGLER -->
+            <div class="sidebar-toggler x">
+                <a href="#" class="sidebar-hide d-xl-none d-block">
+                    <i class="bi bi-x bi-middle"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIDEBAR MENU -->
+    <div class="sidebar-menu">
+        <ul class="menu">
+            {% for sidebarItem in sidebarItems %}
+                {% if sidebarItem.isTitle %}
+                    <li class="sidebar-title">{{ sidebarItem.name }}</li>
+                {% else %}
+                    <li class="sidebar-item 
+                        {{ 'active' if (sidebarItem.url == filename or filename|startsWith(sidebarItem.key)) }} 
+                        {{ 'has-sub' if sidebarItem.submenu.length > 0 }}">
+                        
+                        <a href="{{ sidebarItem.url if sidebarItem.url !== undefined else '#' }}" class="sidebar-link">
+                            <i class="bi bi-{{ sidebarItem.icon }}"></i>
+                            <span>{{ sidebarItem.name }}</span>
+                        </a>
+
+                        {% if sidebarItem.submenu.length > 0 %}
+                        <ul class="submenu">
+                            {% for sub in sidebarItem.submenu %}
+                            <li class="submenu-item 
+                                {{ 'active' if sub.url == filename or filename|startsWith(sub.key) }}">
+                                <a href="{{ sub.url }}" class="submenu-link">{{ sub.name }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% endif %}
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </div>
+</div>
