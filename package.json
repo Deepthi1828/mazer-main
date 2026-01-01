@@ -5,15 +5,14 @@
   "author": "zuramai",
   "license": "MIT",
   "type": "module",
+  "homepage": "https://deepthi1828.github.io/mazer-main",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run prettify",
+    "build": "vite build",
     "watch": "vite build --watch",
-    "prod-rtl": "npm run build && rtl",
-    "rtl": "rtlcss -d \"dist/assets/compiled/css\" -e \".rtl.css\" && find . -type f -name '*.rtl.rtl.css' -delete",
-    "prettify": "prettier --write 'dist/*.html'",
-    "zip": "bestzip template.zip dist/*",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "keywords": [
     "bootstrap",
@@ -21,14 +20,8 @@
     "dashboard",
     "scss",
     "admin-dashboard",
-    "hacktoberfest",
-    "free-template",
-    "bootstrap5",
-    "bootstrap5-template"
+    "bootstrap5"
   ],
-  "sponsor": {
-    "url": "https://github.com/sponsors/zuramai"
-  },
   "dependencies": {
     "@ckeditor/ckeditor5-build-classic": "^32.0.0",
     "@fontsource/nunito": "^4.5.11",
@@ -72,8 +65,8 @@
     "bestzip": "^2.2.1",
     "browser-sync": "^2.27.11",
     "browser-sync-webpack-plugin": "^2.3.0",
+    "gh-pages": "^6.1.1",
     "postcss": "^8.4.20",
-    "prettier": "^3.0.3",
     "resolve-url-loader": "^5.0.0",
     "sass": "^1.67.0",
     "sass-loader": "^13.2.0",
